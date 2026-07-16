@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Locker — Smart Profiles for Every Moment</title>
+  <meta name="description" content="Profile Locker is an Android parental control and focus app. Create custom profiles for Kids, Work, Study, and more. No root required. 100% offline." />
+  <link rel="canonical" href="https://profilelocker.app/" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://profilelocker.app/" />
+  <meta property="og:title"       content="Profile Locker — Smart Profiles for Every Moment" />
+  <meta property="og:description" content="Kids, Work, Study, Personal — one Android app that enforces profile rules with no root required. 100% offline &amp; private." />
+  <meta property="og:image"       content="https://profilelocker.app/og-image.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Profile Locker — Smart Profiles for Every Moment" />
+  <meta name="twitter:description" content="Android parental control + focus app. No root. No cloud. All local." />
+  <meta name="twitter:image"       content="https://profilelocker.app/og-image.png" />
+
+  <!-- App store meta -->
+  <meta name="application-name" content="Profile Locker" />
+  <meta name="google-play-app"  content="id=com.wtools.profilelocker" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #6C63FF;
+      --pink:   #FF6B9D;
+      --mint:   #43E6B5;
+      --bg:     #0D0D14;
+      --surf:   #1A1A2E;
+      --surf2:  #16213E;
+      --text:   #F0F0FF;
+      --muted:  #8888AA;
+      --error:  #FF4D6D;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; }
+
+    a { color: var(--purple); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(108,99,255,0.15);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { font-size: 1.4rem; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: var(--muted); font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .btn-nav {
+      background: var(--purple);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .btn-nav:hover { opacity: 0.85; text-decoration: none; }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      min-height: 92vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 30% 20%, rgba(108,99,255,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 75% 75%, rgba(255,107,157,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 60% 10%, rgba(67,230,181,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--purple);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      max-width: 760px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 60%, var(--mint) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap; justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(108,99,255,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(108,99,255,0.5);
+      text-decoration: none; color: #fff;
+    }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-weight: 600; font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); text-decoration: none; color: var(--text); }
+
+    .hero-trust {
+      margin-top: 32px;
+      display: flex; align-items: center; gap: 20px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .trust-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
+
+    /* ── SECTION COMMON ──────────────────────────── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--purple);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 560px; line-height: 1.7;
+    }
+
+    /* ── PROFILES GRID ───────────────────────────── */
+    .profiles-section { background: var(--surf); }
+
+    .profiles-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .profile-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .profile-card:hover { transform: translateY(-4px); }
+
+    .profile-emoji { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+    .profile-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 6px; }
+    .profile-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    .profile-card.kids    { border-color: rgba(255,107,157,0.3); }
+    .profile-card.work    { border-color: rgba(108,99,255,0.3); }
+    .profile-card.study   { border-color: rgba(67,230,181,0.3); }
+    .profile-card.personal{ border-color: rgba(255,200,100,0.3); }
+    .profile-card.basic   { border-color: rgba(180,180,220,0.2); }
+    .profile-card.custom  { border-color: rgba(255,255,255,0.12); }
+
+    /* ── FEATURES ────────────────────────────────── */
+    .features-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--surf2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.25s;
+    }
+    .feature-card:hover { transform: translateY(-3px); }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    .feat-purple { background: rgba(108,99,255,0.15); }
+    .feat-pink   { background: rgba(255,107,157,0.15); }
+    .feat-mint   { background: rgba(67,230,181,0.15); }
+    .feat-gold   { background: rgba(255,200,80,0.15); }
+
+    .feature-card h3 { font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+    .feature-card p  { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── HOW IT WORKS ────────────────────────────── */
+    .how-section { background: var(--surf); }
+
+    .steps {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+
+    .step {
+      padding: 24px 28px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .step h3 { font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .step p  { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── PERMISSIONS ─────────────────────────────── */
+    .perms-list {
+      margin-top: 40px;
+      display: flex; flex-direction: column; gap: 16px;
+      max-width: 680px;
+    }
+
+    .perm-row {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--surf);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .perm-icon { font-size: 1.4rem; margin-top: 2px; flex-shrink: 0; }
+    .perm-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .perm-why  { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── NO ROOT BANNER ──────────────────────────── */
+    .no-root {
+      background: linear-gradient(135deg, rgba(67,230,181,0.08), rgba(108,99,255,0.08));
+      border: 1px solid rgba(67,230,181,0.2);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      margin-top: 48px;
+    }
+    .no-root h3 { font-family: 'Nunito', sans-serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+    .no-root p  { color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── CTA SECTION ─────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surf) 100%);
+    }
+
+    .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 12px; }
+    .cta-section p  { color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--surf);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .footer-links {
+      display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+    }
+    .footer-links a { color: var(--muted); font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy { color: var(--muted); font-size: 0.82rem; }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px 40px; }
+      section { padding: 56px 20px; }
+      .step { padding: 20px; }
+    }
+
+    /* ── PILL BADGES ─────────────────────────────── */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .pill-mint   { background: rgba(67,230,181,0.12); color: var(--mint); }
+    .pill-purple { background: rgba(108,99,255,0.12); color: var(--purple); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span>🔒</span> Profile Locker</a>
+  <div class="nav-links">
+    <a href="#profiles">Profiles</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#download" class="btn-nav">Download</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 Now available on Android</div>
+  <h1>
+    Smart Profiles<br />
+    <span class="grad">for Every Moment</span>
+  </h1>
+  <p class="hero-sub">
+    Set up Kids, Work, Study, and Personal profiles — each with its own allowed apps,
+    screen-time limits, and lock rules. No root. No compromise.
+  </p>
+  <div class="hero-cta">
+    <a href="#download" class="btn-primary">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      Get the App
+    </a>
+    <a href="#how" class="btn-ghost">See how it works →</a>
+  </div>
+  <div class="hero-trust">
+    <div class="trust-item"><span class="dot"></span> No root required</div>
+    <div class="trust-item"><span class="dot"></span> 100% offline &amp; private</div>
+    <div class="trust-item"><span class="dot"></span> Android 8.0+</div>
+    <div class="trust-item"><span class="dot"></span> Free to use</div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section class="profiles-section" id="profiles">
+  <div class="container">
+    <div class="section-tag">Profile Types</div>
+    <h2 class="section-title">One App. Every Mode.</h2>
+    <p class="section-sub">Switch between profiles instantly. Each one has its own set of allowed apps, time limits, and lock rules.</p>
+
+    <div class="profiles-grid">
+      <div class="profile-card kids">
+        <span class="profile-emoji">👶</span>
+        <div class="profile-name">Kids</div>
+        <div class="profile-desc">Limited apps, daily screen time, strict kiosk mode to lock to a single app</div>
+      </div>
+      <div class="profile-card work">
+        <span class="profile-emoji">💼</span>
+        <div class="profile-name">Work</div>
+        <div class="profile-desc">Block social media &amp; games. Stay focused during work hours</div>
+      </div>
+      <div class="profile-card study">
+        <span class="profile-emoji">📚</span>
+        <div class="profile-name">Study</div>
+        <div class="profile-desc">Deep focus lock — phone &amp; study apps only. Cannot exit until the timer ends</div>
+      </div>
+      <div class="profile-card personal">
+        <span class="profile-emoji">✨</span>
+        <div class="profile-name">Personal</div>
+        <div class="profile-desc">Balanced everyday use — your favourite apps without the blockers</div>
+      </div>
+      <div class="profile-card basic">
+        <span class="profile-emoji">📞</span>
+        <div class="profile-name">Basic Phone</div>
+        <div class="profile-desc">Calls, messages &amp; contacts only — digital detox mode</div>
+      </div>
+      <div class="profile-card custom">
+        <span class="profile-emoji">🎛️</span>
+        <div class="profile-name">Custom</div>
+        <div class="profile-desc">Build your own rules from scratch — full control, your way</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-tag">Features</div>
+    <h2 class="section-title">Everything you need.<br />Nothing you don't.</h2>
+    <p class="section-sub">Powerful parental controls and focus tools — without bloatware, subscriptions, or cloud accounts.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon feat-purple">🛡️</div>
+        <h3>App Blocking</h3>
+        <p>Choose exactly which apps are allowed in each profile. Blocked apps trigger a lock screen instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-pink">⏱️</div>
+        <h3>Screen Time Limits</h3>
+        <p>Set a daily limit per profile. When time runs out the lock screen appears automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-mint">🔐</div>
+        <h3>PIN &amp; Biometric Lock</h3>
+        <p>Each profile can use the master PIN or its own custom 6-digit PIN for switching.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-gold">📺</div>
+        <h3>Kiosk Mode</h3>
+        <p>Lock the device to a single app — perfect for letting kids watch videos without wandering.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-purple">🚀</div>
+        <h3>Custom Launcher</h3>
+        <p>Profile Locker replaces the home screen, showing only the apps allowed in the active profile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-pink">🔔</div>
+        <h3>Quick Profile Switch</h3>
+        <p>Switch profiles from the notification bar or Quick Settings tile — no need to open the app.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-mint">📵</div>
+        <h3>Study Mode</h3>
+        <p>Start a timed focus session. The phone locks to study apps and cannot be unlocked until the timer ends.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon feat-gold">🔒</div>
+        <h3>Always-On Enforcement</h3>
+        <p>A background service enforces your profile even through app switches, locks, and reboots.</p>
+      </div>
+    </div>
+
+    <div class="no-root">
+      <h3>🌱 No Root. No ADB. No Device Admin.</h3>
+      <p>Profile Locker is designed to work with standard Android permissions only — nothing special required. Just install and go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Up and running<br />in under 3 minutes</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Grant permissions</h3>
+        <p>Allow Usage Access and Draw Over Apps — the onboarding guide walks you through each one step by step.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Create a profile</h3>
+        <p>Pick a type, choose allowed apps, set a time limit and PIN. Done in under a minute.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Activate it</h3>
+        <p>Tap Activate on the dashboard. The enforcement service starts and the profile goes live immediately.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Stay in control</h3>
+        <p>Switch profiles from the notification bar. PIN-protected exit keeps everything locked until you decide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERMISSIONS TRANSPARENCY -->
+<section>
+  <div class="container">
+    <div class="section-tag">Transparency</div>
+    <h2 class="section-title">What we ask for &amp; why</h2>
+    <p class="section-sub">We only request the permissions we actually need. No location, no contacts, no camera.</p>
+
+    <div class="perms-list">
+      <div class="perm-row">
+        <span class="perm-icon">📊</span>
+        <div>
+          <div class="perm-name">Usage Access</div>
+          <div class="perm-why">Detects which app is in the foreground so we can enforce your profile rules. Used only on-device — never sent anywhere.</div>
+        </div>
+      </div>
+      <div class="perm-row">
+        <span class="perm-icon">🪟</span>
+        <div>
+          <div class="perm-name">Draw Over Apps</div>
+          <div class="perm-why">Shows the lock screen over blocked apps. Without this, the lock screen cannot appear on top of other apps.</div>
+        </div>
+      </div>
+      <div class="perm-row">
+        <span class="perm-icon">🔔</span>
+        <div>
+          <div class="perm-name">Notifications</div>
+          <div class="perm-why">Displays the persistent active-profile notification with quick-switch actions. Optional — the app works without it.</div>
+        </div>
+      </div>
+      <div class="perm-row">
+        <span class="perm-icon">⚡</span>
+        <div>
+          <div class="perm-name">Foreground Service</div>
+          <div class="perm-why">Keeps the enforcement service alive so profile rules stay active even when the screen is locked or other apps are open.</div>
+        </div>
+      </div>
+      <div class="perm-row">
+        <span class="perm-icon">🔄</span>
+        <div>
+          <div class="perm-name">Boot Completed</div>
+          <div class="perm-why">Restores your active profile automatically after the device restarts — no manual re-activation needed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / DOWNLOAD -->
+<section class="cta-section" id="download">
+  <div class="container">
+    <h2>Ready to take control?</h2>
+    <p>Download Profile Locker for free on Google Play.</p>
+    <a href="#" class="btn-primary" style="font-size:1.1rem; padding:16px 40px;">
+      <!-- Replace href with your Play Store link after release -->
+      📲 &nbsp;Get it on Google Play
+    </a>
+    <p style="margin-top:20px; font-size:0.85rem; color:var(--muted);">
+      Android 8.0 (Oreo) and above &nbsp;·&nbsp; Free
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🔒 Profile Locker</div>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="mailto:ir9977@gmail.com">Contact</a>
+      <a href="#download">Download</a>
+    </div>
+    <div class="footer-copy">© 2025 Profile Locker. All rights reserved. Built with ❤️ for Android.</div>
+  </div>
+</footer>
+
+</body>
+</html>

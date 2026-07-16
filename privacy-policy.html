@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Profile Locker</title>
+  <meta name="description" content="Profile Locker Privacy Policy — how we handle your data (we don't collect any). GDPR, CCPA, and COPPA compliant." />
+  <link rel="canonical" href="https://profilelocker.app/privacy-policy" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://profilelocker.app/privacy-policy" />
+  <meta property="og:title"       content="Privacy Policy — Profile Locker" />
+  <meta property="og:description" content="Profile Locker collects zero personal data. Everything stays on your device." />
+  <meta property="og:image"       content="https://profilelocker.app/og-image.png" />
+  <meta name="twitter:card"       content="summary" />
+  <meta name="twitter:title"      content="Privacy Policy — Profile Locker" />
+  <meta name="twitter:description" content="Profile Locker collects zero personal data. Everything stays on your device." />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple:#6C63FF; --pink:#FF6B9D; --mint:#43E6B5;
+      --bg:#0D0D14; --surf:#1A1A2E; --surf2:#16213E;
+      --text:#F0F0FF; --muted:#8888AA;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    h1,h2,h3 { font-family:'Nunito',sans-serif; }
+    a { color:var(--purple); }
+
+    nav {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 32px;
+      background:rgba(13,13,20,0.9); backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(108,99,255,0.15);
+      position:sticky; top:0; z-index:100;
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; font-family:'Nunito',sans-serif; font-weight:800; font-size:1.15rem; color:var(--text); text-decoration:none; }
+    .nav-back  { font-size:0.9rem; color:var(--muted); }
+    .nav-back:hover { color:var(--text); }
+
+    .page { max-width:780px; margin:0 auto; padding:60px 24px 100px; }
+
+    .pp-tag { font-size:.78rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--purple); margin-bottom:12px; }
+    .updated-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(67,230,181,0.08); border:1px solid rgba(67,230,181,0.2); border-radius:100px; padding:5px 14px; font-size:.82rem; color:var(--mint); font-weight:600; margin-bottom:20px; }
+    .pp-hero { margin-bottom:52px; }
+    .pp-hero h1 { font-size:clamp(2rem,5vw,2.8rem); font-weight:900; line-height:1.15; margin-bottom:16px; }
+    .pp-hero p { color:var(--muted); font-size:1rem; }
+
+    .summary-box { background:linear-gradient(135deg,rgba(67,230,181,.06),rgba(108,99,255,.06)); border:1px solid rgba(67,230,181,.2); border-radius:20px; padding:28px 32px; margin-bottom:48px; }
+    .summary-box h2 { font-size:1.15rem; font-weight:800; color:var(--mint); margin-bottom:12px; }
+    .summary-box ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .summary-box li { display:flex; gap:10px; align-items:flex-start; font-size:.95rem; }
+    .summary-box li .ck { color:var(--mint); font-size:1rem; flex-shrink:0; }
+
+    .toc { background:var(--surf); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:24px 28px; margin-bottom:48px; }
+    .toc h3 { font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:800; color:var(--muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:1px; }
+    .toc ol { padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+    .toc li a { font-size:.9rem; color:var(--muted); }
+    .toc li a:hover { color:var(--text); }
+
+    .pp-section { margin-bottom:48px; padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,.06); scroll-margin-top:80px; }
+    .pp-section:last-child { border-bottom:none; }
+    .pp-section h2 { font-size:1.35rem; font-weight:900; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .pp-section h3 { font-size:1.05rem; font-weight:800; margin:20px 0 8px; color:var(--text); }
+    .pp-section p, .pp-section li { font-size:.95rem; color:rgba(240,240,255,.82); line-height:1.75; }
+    .pp-section ul, .pp-section ol { padding-left:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .pp-section ul li { padding-left:20px; position:relative; }
+    .pp-section ul li::before { content:'–'; position:absolute; left:0; color:var(--muted); }
+    .pp-section ol { list-style:decimal; padding-left:20px; }
+    .pp-section ol li { padding-left:4px; }
+    .pp-section p+p { margin-top:12px; }
+    .pp-section p+ul, .pp-section ul+p, .pp-section p+ol, .pp-section ol+p, .pp-section h3+p { margin-top:8px; }
+
+    .perm-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:.9rem; overflow-x:auto; display:block; }
+    .perm-table th { text-align:left; padding:10px 14px; background:var(--surf); color:var(--purple); font-family:'Nunito',sans-serif; font-weight:800; border-bottom:1px solid rgba(255,255,255,.08); }
+    .perm-table td { padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.05); color:rgba(240,240,255,.8); vertical-align:top; }
+    .perm-table tr:last-child td { border-bottom:none; }
+    .perm-table tr:nth-child(even) td { background:rgba(255,255,255,.02); }
+    .perm-name-cell { font-weight:600; color:var(--text); white-space:nowrap; }
+
+    .rights-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:16px; }
+    .right-card { background:var(--surf2); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:18px; }
+    .right-card .ri { font-size:1.4rem; margin-bottom:8px; }
+    .right-card h4 { font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:800; margin-bottom:4px; }
+    .right-card p { font-size:.83rem; color:var(--muted); line-height:1.5; }
+
+    .highlight-box { background:rgba(108,99,255,.08); border:1px solid rgba(108,99,255,.2); border-radius:14px; padding:18px 22px; margin-top:14px; font-size:.9rem; color:rgba(240,240,255,.8); line-height:1.7; }
+
+    .contact-box { background:var(--surf); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:28px 32px; margin-top:16px; }
+    .contact-box a { display:inline-block; margin-top:8px; font-weight:600; font-size:1rem; }
+
+    footer { background:var(--surf); border-top:1px solid rgba(255,255,255,.06); padding:32px 24px; text-align:center; }
+    .footer-links { display:flex; gap:20px; justify-content:center; margin-bottom:12px; flex-wrap:wrap; }
+    .footer-links a { color:var(--muted); font-size:.9rem; }
+    .footer-links a:hover { color:var(--text); }
+    .footer-copy { color:var(--muted); font-size:.82rem; }
+
+    @media(max-width:640px) {
+      nav { padding:14px 20px; }
+      .page { padding:40px 20px 80px; }
+      .summary-box,.contact-box { padding:20px; }
+      .toc { padding:18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">🔒 Profile Locker</a>
+  <a href="index.html" class="nav-back">← Back to home</a>
+</nav>
+
+<div class="page">
+
+  <div class="pp-hero">
+    <div class="pp-tag">Legal</div>
+    <div class="updated-badge">📅 Effective date: July 14, 2025</div>
+    <h1>Privacy Policy</h1>
+    <p>Profile Locker is built with privacy as a core value. This policy is plain-English and covers all regions including the EU (GDPR), California (CCPA), and users worldwide.</p>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-box">
+    <h2>🌿 The short version</h2>
+    <ul>
+      <li><span class="ck">✅</span> All your data stays on your device — nothing is ever sent to our servers.</li>
+      <li><span class="ck">✅</span> We do not collect, sell, or share any personal information.</li>
+      <li><span class="ck">✅</span> No advertising, no analytics SDKs, no tracking of any kind.</li>
+      <li><span class="ck">✅</span> The app works 100% offline — no internet connection required.</li>
+      <li><span class="ck">✅</span> Your profiles, PINs, and app rules never leave your phone.</li>
+      <li><span class="ck">✅</span> GDPR, CCPA, and COPPA compliant.</li>
+    </ul>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#data-used">What data the app uses</a></li>
+      <li><a href="#not-collected">What we do not collect</a></li>
+      <li><a href="#permissions">Android permissions explained</a></li>
+      <li><a href="#storage">Local storage &amp; security</a></li>
+      <li><a href="#children">Children's privacy (COPPA)</a></li>
+      <li><a href="#third-party">Third-party services</a></li>
+      <li><a href="#retention">Data retention &amp; deletion</a></li>
+      <li><a href="#gdpr">EU / UK users — GDPR rights</a></li>
+      <li><a href="#ccpa">California users — CCPA rights</a></li>
+      <li><a href="#global">International users</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. WHO WE ARE -->
+  <div class="pp-section" id="who">
+    <h2>1. Who we are</h2>
+    <p>Profile Locker is an Android application developed and published as an independent project. For any privacy-related questions, contact us at <a href="mailto:ir9977@gmail.com">ir9977@gmail.com</a>.</p>
+    <p>When this policy says <strong>"we"</strong>, <strong>"us"</strong>, or <strong>"our"</strong>, it refers to the developer of Profile Locker.</p>
+  </div>
+
+  <!-- 2. WHAT DATA THE APP USES -->
+  <div class="pp-section" id="data-used">
+    <h2>2. What data the app uses</h2>
+    <p>Profile Locker stores the following information <strong>locally on your device only</strong>, using Android's Room database and DataStore Preferences. None of this data is ever transmitted to us or any third party.</p>
+    <ul>
+      <li><strong>Profile configuration</strong> — names, emoji icons, colour choices, and profile types you create</li>
+      <li><strong>App rules</strong> — which apps are allowed or blocked per profile</li>
+      <li><strong>Time limits</strong> — daily screen-time limits and per-app limits you configure</li>
+      <li><strong>Master PIN</strong> — stored only as a salted cryptographic hash (never plain text)</li>
+      <li><strong>Settings and preferences</strong> — launcher style, clock style, 24-hour mode, etc.</li>
+      <li><strong>Session state</strong> — which profile is currently active and study-session end time</li>
+    </ul>
+    <p>To detect which app is in the foreground (required for enforcement), the app reads from Android's <code>UsageStatsManager</code> API. This data is processed on-device in memory only and is never stored persistently or transmitted anywhere.</p>
+  </div>
+
+  <!-- 3. NOT COLLECTED -->
+  <div class="pp-section" id="not-collected">
+    <h2>3. What we do not collect</h2>
+    <p>Profile Locker does <strong>not</strong> collect, access, or transmit:</p>
+    <ul>
+      <li>Your name, email address, phone number, or any account information</li>
+      <li>Device identifiers (IMEI, Android Advertising ID, Android ID)</li>
+      <li>Location data (GPS or network-based)</li>
+      <li>Contacts, call logs, or SMS content</li>
+      <li>Photos, camera, or microphone input</li>
+      <li>Browsing history or search queries</li>
+      <li>Usage statistics, analytics events, or session recordings</li>
+      <li>Crash reports or diagnostic data sent to any external service</li>
+      <li>Financial or payment information of any kind</li>
+    </ul>
+    <p>The app contains <strong>no internet permission</strong> in its manifest. It is technically incapable of transmitting data over the internet.</p>
+  </div>
+
+  <!-- 4. PERMISSIONS -->
+  <div class="pp-section" id="permissions">
+    <h2>4. Android permissions explained</h2>
+    <p>Profile Locker requests only the permissions it strictly needs. Each is used solely for the stated purpose and no data leaves your device.</p>
+    <table class="perm-table">
+      <thead>
+        <tr><th>Permission</th><th>Why it's needed</th><th>Required?</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="perm-name-cell">Usage Access<br/><small>(PACKAGE_USAGE_STATS)</small></td>
+          <td>Reads which app is currently in the foreground so profile rules can be enforced. Processed on-device only — never stored or transmitted.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Draw Over Apps<br/><small>(SYSTEM_ALERT_WINDOW)</small></td>
+          <td>Displays the lock-screen overlay on top of blocked apps. Without this, the overlay cannot appear above third-party apps.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Foreground Service<br/><small>(FOREGROUND_SERVICE)</small></td>
+          <td>Keeps the enforcement service running while the screen is on, including through app switches and during Kids/Study lock sessions.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Boot Completed<br/><small>(RECEIVE_BOOT_COMPLETED)</small></td>
+          <td>Restores the active profile automatically after the device restarts so rules stay active without manual re-activation.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Wake Lock<br/><small>(WAKE_LOCK)</small></td>
+          <td>Prevents the CPU from sleeping during the enforcement polling loop so app blocking remains responsive even on power-saving devices.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Notifications<br/><small>(POST_NOTIFICATIONS)</small></td>
+          <td>Shows the persistent notification with active-profile name and quick-switch actions in the notification shade.</td>
+          <td>Optional</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Query All Packages<br/><small>(QUERY_ALL_PACKAGES)</small></td>
+          <td>Lets the app list all installed apps on the device so you can choose which apps to allow in each profile. No data about installed apps is transmitted off-device.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Vibrate<br/><small>(VIBRATE)</small></td>
+          <td>Provides haptic feedback on button presses and PIN entry for a better user experience.</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td class="perm-name-cell">Biometric<br/><small>(USE_BIOMETRIC)</small></td>
+          <td>Enables fingerprint / face unlock as an alternative to entering a PIN (feature in development). No biometric data is stored by the app.</td>
+          <td>Optional</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5. LOCAL STORAGE & SECURITY -->
+  <div class="pp-section" id="storage">
+    <h2>5. Local storage &amp; security</h2>
+    <p>All app data is stored in the device's private internal storage — inaccessible to other apps without root access.</p>
+    <p><strong>PIN security:</strong> Your master PIN is never stored in plain text. It is hashed using <strong>PBKDF2-HMAC-SHA256 with 310,000 iterations</strong> and a random 128-bit salt, meeting the OWASP 2023 recommended minimum for password hashing.</p>
+    <p><strong>No cloud backup:</strong> The app declares <code>android:allowBackup="false"</code> and explicitly excludes all databases, shared preferences, and files from Android's automatic cloud backup (Google Backup). Your security configuration cannot be restored to a different device without physically setting it up again.</p>
+    <p><strong>Network security:</strong> The app is configured with a network security policy that blocks all cleartext (HTTP) traffic. Combined with the absence of an internet permission, the app cannot communicate over the network at all.</p>
+  </div>
+
+  <!-- 6. CHILDREN'S PRIVACY / COPPA -->
+  <div class="pp-section" id="children">
+    <h2>6. Children's privacy (COPPA)</h2>
+    <p>Profile Locker is a parental-control tool. It is intended to be configured and managed by <strong>adults (parents or guardians)</strong> on a device used by a child. The app itself does not target children as its audience.</p>
+    <p>We do not knowingly collect personal information from children under 13 (or under 16 in certain jurisdictions). Because the app collects no personal data from anyone — child or adult — and operates entirely offline, it does not implicate data-collection obligations under the US Children's Online Privacy Protection Act (COPPA) or equivalent laws.</p>
+    <p>If you believe a child has inadvertently provided personal information through this app, please contact us at <a href="mailto:ir9977@gmail.com">ir9977@gmail.com</a> and we will address your concern promptly.</p>
+  </div>
+
+  <!-- 7. THIRD PARTIES -->
+  <div class="pp-section" id="third-party">
+    <h2>7. Third-party services</h2>
+    <p>Profile Locker does not integrate with any third-party service that processes personal data. Specifically:</p>
+    <ul>
+      <li>No advertising networks (AdMob, MoPub, etc.)</li>
+      <li>No analytics platforms (Firebase Analytics, Amplitude, Mixpanel, etc.)</li>
+      <li>No crash-reporting services (Crashlytics, Sentry, Bugsnag, etc.)</li>
+      <li>No social login or identity providers (Google Sign-In, Facebook Login, etc.)</li>
+      <li>No cloud storage or remote sync services</li>
+      <li>No A/B testing or feature-flag services</li>
+    </ul>
+    <p><strong>Google Play Store:</strong> The app is distributed through the Google Play Store. Google's own privacy policy governs any data collected by the Play Store itself during download and installation — data we do not receive or control.</p>
+  </div>
+
+  <!-- 8. RETENTION & DELETION -->
+  <div class="pp-section" id="retention">
+    <h2>8. Data retention &amp; deletion</h2>
+    <p>All data is retained on your device for as long as the app is installed. Because we do not hold any data on external servers, there is nothing for us to delete on your behalf.</p>
+    <p>To delete all app data, use any of these methods:</p>
+    <ul>
+      <li><strong>In-app reset:</strong> Settings → Reset All Data (wipes all profiles, settings, and the master PIN)</li>
+      <li><strong>System settings:</strong> Settings → Apps → Profile Locker → Storage → Clear Data</li>
+      <li><strong>Uninstall:</strong> Removes all locally stored data automatically</li>
+    </ul>
+  </div>
+
+  <!-- 9. GDPR -->
+  <div class="pp-section" id="gdpr">
+    <h2>9. EU &amp; UK users — GDPR rights</h2>
+    <p>If you are located in the European Economic Area (EEA), the United Kingdom (UK), or Switzerland, the General Data Protection Regulation (GDPR) and/or UK GDPR may apply to you.</p>
+
+    <h3>Legal basis for processing</h3>
+    <p>All data processing by Profile Locker occurs locally on your device and is necessary for the app to function (the service you explicitly requested by installing and using it). This constitutes the legal basis of <strong>contractual necessity</strong> (Article 6(1)(b) GDPR). Because we do not receive or process your personal data on our systems, we are not a data controller or processor under the GDPR with respect to your locally stored app data.</p>
+
+    <h3>Your rights</h3>
+    <div class="rights-grid">
+      <div class="right-card">
+        <div class="ri">👁️</div>
+        <h4>Right of Access</h4>
+        <p>You can view all data the app holds by opening Profile Locker — your profiles and settings are fully visible in the app.</p>
+      </div>
+      <div class="right-card">
+        <div class="ri">🗑️</div>
+        <h4>Right to Erasure</h4>
+        <p>Delete all data at any time via Settings → Reset All Data, or by uninstalling the app.</p>
+      </div>
+      <div class="right-card">
+        <div class="ri">✏️</div>
+        <h4>Right to Rectification</h4>
+        <p>Edit or update any profile, rule, or setting directly inside the app at any time.</p>
+      </div>
+      <div class="right-card">
+        <div class="ri">📦</div>
+        <h4>Right to Portability</h4>
+        <p>All your data is stored locally on your device and you retain full control of it.</p>
+      </div>
+      <div class="right-card">
+        <div class="ri">🚫</div>
+        <h4>Right to Object</h4>
+        <p>You can stop all processing at any time by uninstalling the app.</p>
+      </div>
+      <div class="right-card">
+        <div class="ri">⏸️</div>
+        <h4>Right to Restriction</h4>
+        <p>You can restrict processing of any specific data by editing or deleting individual profiles or settings.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:20px;">
+      Because Profile Locker does not transmit data to us, most GDPR rights are self-serviceable directly in the app. If you have additional questions or concerns, contact us at <a href="mailto:ir9977@gmail.com">ir9977@gmail.com</a> and we will respond within 30 days.
+    </div>
+  </div>
+
+  <!-- 10. CCPA -->
+  <div class="pp-section" id="ccpa">
+    <h2>10. California users — CCPA / CPRA</h2>
+    <p>If you are a California resident, the California Consumer Privacy Act (CCPA) as amended by the California Privacy Rights Act (CPRA) may apply.</p>
+
+    <h3>Categories of personal information collected</h3>
+    <p>Profile Locker does <strong>not</strong> collect, sell, share, or disclose any categories of personal information as defined by the CCPA. All data remains on your device.</p>
+
+    <h3>Your California rights</h3>
+    <ul>
+      <li><strong>Right to Know:</strong> We collect no personal information, so there is nothing to disclose beyond what is stated in this policy.</li>
+      <li><strong>Right to Delete:</strong> Use Settings → Reset All Data or uninstall the app.</li>
+      <li><strong>Right to Opt-Out of Sale:</strong> We do not sell personal information. There is nothing to opt out of.</li>
+      <li><strong>Right to Non-Discrimination:</strong> We will never discriminate against you for exercising your rights.</li>
+      <li><strong>Right to Correct:</strong> Edit any data directly in the app at any time.</li>
+    </ul>
+
+    <div class="highlight-box">
+      We do not sell, share, or rent your personal information to any third party for any purpose. This applies to all users, not just California residents.
+    </div>
+  </div>
+
+  <!-- 11. INTERNATIONAL -->
+  <div class="pp-section" id="global">
+    <h2>11. International users</h2>
+    <p>Profile Locker is available worldwide. Because the app processes all data locally on your device and never transmits data to our servers, there is no cross-border data transfer to consider.</p>
+    <p>Regardless of your country of residence, our commitment is the same: your data stays on your device, we collect nothing, and we share nothing.</p>
+
+    <h3>Relevant regional laws</h3>
+    <ul>
+      <li><strong>Brazil (LGPD):</strong> We collect no personal data and are not a data controller under the Lei Geral de Proteção de Dados.</li>
+      <li><strong>Canada (PIPEDA):</strong> No personal information is collected, used, or disclosed.</li>
+      <li><strong>Australia (Privacy Act):</strong> We do not collect personal information as defined by the Australian Privacy Principles.</li>
+      <li><strong>India (DPDP Act):</strong> No personal data is collected or processed by us.</li>
+      <li><strong>South Korea (PIPA), Japan (APPI), other jurisdictions:</strong> The same applies — no personal data collection of any kind.</li>
+    </ul>
+  </div>
+
+  <!-- 12. CHANGES -->
+  <div class="pp-section" id="changes">
+    <h2>12. Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will update the "Effective date" at the top of this page. For material changes, we will make reasonable efforts to notify users (for example, through an in-app notice on the next launch).</p>
+    <p>Continued use of the app after a revised policy is posted constitutes your acceptance of the updated terms. If you disagree with any changes, you can stop using the app and uninstall it at any time.</p>
+  </div>
+
+  <!-- 13. CONTACT -->
+  <div class="pp-section" id="contact">
+    <h2>13. Contact us</h2>
+    <p>If you have questions or concerns about this Privacy Policy — including GDPR or CCPA requests — please reach out:</p>
+    <div class="contact-box">
+      <strong>Profile Locker — Developer Support</strong>
+      <br />
+      <a href="mailto:ir9977@gmail.com">ir9977@gmail.com</a>
+      <br /><br />
+      <span style="color:var(--muted); font-size:.9rem;">We aim to respond to all inquiries within 30 days.</span>
+    </div>
+    <p style="margin-top:16px; font-size:.88rem; color:var(--muted);">
+      You also have the right to lodge a complaint with your local data protection authority. For EU residents, a list of national authorities is available at
+      <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener">edpb.europa.eu</a>.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="mailto:ir9977@gmail.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Profile Locker. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

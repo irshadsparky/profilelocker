@@ -120,7 +120,7 @@
 
   <div class="pp-hero">
     <div class="pp-tag">Legal</div>
-    <div class="updated-badge">📅 Effective date: July 14, 2025</div>
+    <div class="updated-badge">📅 Effective date: August 27, 2026</div>
     <h1>Privacy Policy</h1>
     <p>Profile Locker is built with privacy as a core value. This policy is plain-English and covers all regions including the EU (GDPR), California (CCPA), and users worldwide.</p>
   </div>
@@ -173,6 +173,7 @@
       <li><strong>Profile configuration</strong> — names, emoji icons, colour choices, and profile types you create</li>
       <li><strong>App rules</strong> — which apps are allowed or blocked per profile</li>
       <li><strong>Time limits</strong> — daily screen-time limits and per-app limits you configure</li>
+      <li><strong>Schedule settings</strong> — days and times you set for automatic profile activation</li>
       <li><strong>Master PIN</strong> — stored only as a salted cryptographic hash (never plain text)</li>
       <li><strong>Settings and preferences</strong> — launcher style, clock style, 24-hour mode, etc.</li>
       <li><strong>Session state</strong> — which profile is currently active and study-session end time</li>
@@ -249,7 +250,7 @@
         </tr>
         <tr>
           <td class="perm-name-cell">Biometric<br/><small>(USE_BIOMETRIC)</small></td>
-          <td>Enables fingerprint / face unlock as an alternative to entering a PIN (feature in development). No biometric data is stored by the app.</td>
+          <td>Enables fingerprint / face unlock as an alternative to entering a PIN when switching profiles. No biometric data is stored or processed by the app — the device's own secure hardware handles all authentication.</td>
           <td>Optional</td>
         </tr>
       </tbody>
@@ -294,6 +295,7 @@
     <p>All data is retained on your device for as long as the app is installed. Because we do not hold any data on external servers, there is nothing for us to delete on your behalf.</p>
     <p>To delete all app data, use any of these methods:</p>
     <ul>
+      <li><strong>Delete a profile:</strong> Dashboard → ⋮ menu on any inactive profile → Delete (requires master PIN)</li>
       <li><strong>In-app reset:</strong> Settings → Reset All Data (wipes all profiles, settings, and the master PIN)</li>
       <li><strong>System settings:</strong> Settings → Apps → Profile Locker → Storage → Clear Data</li>
       <li><strong>Uninstall:</strong> Removes all locally stored data automatically</li>
